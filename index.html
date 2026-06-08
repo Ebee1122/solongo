@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Солонго — Хүүхдийн Хөгжил, Зан Төлөвийн Оношилгоо & Дэмжлэгийн Систем</title>
+  
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Header & Navigation -->
+  <header>
+    <div class="logo-area">
+      <div class="logo-icon">🌈</div>
+      <div class="logo-text">
+        <h1>СОЛОНГО</h1>
+        <p>Хүүхдийн Хөгжил & Зан Төлөвийн Зөвлөх</p>
+      </div>
+    </div>
+    
+    <nav>
+      <button class="nav-tab active" data-tab="profile">
+        <i class="fas fa-child"></i> Профайл
+      </button>
+      <button class="nav-tab" data-tab="diagnosis">
+        <i class="fas fa-stethoscope"></i> Оношилгоо
+      </button>
+      <button class="nav-tab" data-tab="dashboard">
+        <i class="fas fa-tasks"></i> Өдрийн Даалгавар
+      </button>
+      <button class="nav-tab" data-tab="ai-advisor">
+        <i class="fas fa-robot"></i> Хиймэл Оюун
+      </button>
+      <button class="nav-tab" data-tab="resources">
+        <i class="fas fa-photo-video"></i> Мэдээллийн Сан
+      </button>
+    </nav>
+    
+    <div class="header-actions">
+      <!-- OpenAI Settings Button -->
+      <button class="theme-toggle" id="settings-toggle-btn" title="AI Тохиргоо" style="margin-right: 0.5rem;">
+        <i class="fas fa-cog"></i>
+      </button>
+      <!-- Dark/Light Theme Button -->
+      <button class="theme-toggle" id="theme-toggle-btn" title="Харанхуй/Гэрэлтэй горим солих">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. Main Content Views -->
+  <main>
+    
+    <!-- A. PROFILE VIEW -->
+    <section class="app-view active" id="profile-view">
+      <div class="glass-card">
+        <div class="profile-grid">
+          
+          <!-- Зүүн хэсэг: Иллюстраци -->
+          <div class="profile-illustration">
+            <div class="avatar-container">
+              <div class="avatar-inner" id="avatar-illustration">👶</div>
+            </div>
+            <h2 style="font-family: var(--font-title); font-weight: 800; font-size: 1.8rem; margin-bottom: 0.5rem;">
+              Хамтдаа Хөгжье!
+            </h2>
+            <p style="color: var(--text-muted); max-width: 320px; font-size: 0.95rem;">
+              Хүүхдийнхээ насыг сонгож, хөгжлийн болон зан төлөвийн оношилгоог хийн өдөр тутмын хөгжүүлэх тоглоомуудыг эхлүүлээрэй.
+            </p>
+          </div>
+          
+          <!-- Баруун хэсэг: Профайл форм -->
+          <div>
+            <h2 class="view-title">Хүүхдийн Профайл</h2>
+            <p class="view-subtitle">Хүүхдийнхээ мэдээллийг нууцлалын дагуу аюулгүй тохируулна уу.</p>
+            
+            <form id="profile-setup-form">
+              
+              <!-- 1. Хоч нэр -->
+              <div class="form-group">
+                <label for="child-nickname">Хүүхдийн хоч / нууц нэр</label>
+                <input type="text" id="child-nickname" class="form-control" placeholder="Жишээ нь: Солонгоо, Батука" required maxlength="15">
+                <small style="color: var(--text-muted); font-size: 0.78rem; display: block; margin-top: 0.25rem;">
+                  * Нууцлалын үүднээс хүүхдийн жинхэнэ нэрийг ашиглахгүй байхыг зөвлөж байна.
+                </small>
+              </div>
+              
+              <!-- 2. Насны ангилал -->
+              <div class="form-group">
+                <label>Хүүхдийн нас</label>
+                <div class="age-chips">
+                  <button type="button" class="age-chip" data-age="2-3">2-3 нас</button>
+                  <button type="button" class="age-chip active" data-age="4-5">4-5 нас</button>
+                  <button type="button" class="age-chip" data-age="6-7">6-7 нас</button>
+                </div>
+              </div>
+              
+              <!-- 3. Хөгжлийн чиглэлүүд -->
+              <div class="form-group" style="margin-top: 2rem;">
+                <label>Хөгжүүлэх чиглэлүүд</label>
+                <div class="domain-checkboxes">
+                  <label class="domain-checkbox">
+                    <input type="checkbox" value="language" checked>
+                    <span>Хэл яриа</span>
+                  </label>
+                  <label class="domain-checkbox">
+                    <input type="checkbox" value="social" checked>
+                    <span>Нийгэмшихүй</span>
+                  </label>
+                  <label class="domain-checkbox">
+                    <input type="checkbox" value="motor" checked>
+                    <span>Бие бялдар</span>
+                  </label>
+                  <label class="domain-checkbox">
+                    <input type="checkbox" value="cognitive" checked>
+                    <span>Танин мэдэхүй</span>
+                  </label>
+                </div>
+              </div>
+              
+              <!-- Илгээх товчлуур -->
+              <div style="margin-top: 2.5rem;">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                  Хадгалах & Эхлэх <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                </button>
+              </div>
+              
+            </form>
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- 👶 Child Growth & BMI Percentile Calculator (WHO Standards) -->
+      <div class="glass-card" style="margin-top: 2rem; padding: 2rem;">
+        <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--card-border); padding-bottom: 1rem;">
+          <div style="font-size: 2.2rem;">📈</div>
+          <div>
+            <h3 style="font-family: var(--font-title); font-size: 1.4rem; font-weight: 800; color: var(--accent-primary); margin-bottom: 0.2rem;">👶 Өсөлт & БЖИ Калькулятор</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500; margin-bottom: 0;">Дэлхийн Эрүүл Мэндийн Байгууллагын (WHO) стандарт хүүхдийн жин, өндрийн хувь хэмжээг тооцоолох.</p>
+          </div>
+        </div>
+
+        <form id="growth-calc-form">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+            <!-- 1. Өндөр -->
+            <div class="form-group">
+              <label for="calc-height">Хүүхдийн өндөр (см)</label>
+              <input type="number" id="calc-height" class="form-control" placeholder="Жишээ нь: 104" required min="50" max="150" step="0.1">
+            </div>
+
+            <!-- 2. Жин -->
+            <div class="form-group">
+              <label for="calc-weight">Хүүхдийн жин (кг)</label>
+              <input type="number" id="calc-weight" class="form-control" placeholder="Жишээ нь: 16.5" required min="3" max="50" step="0.1">
+            </div>
+            
+            <!-- 3. Хүйс -->
+            <div class="form-group">
+              <label for="calc-gender">Хүйс</label>
+              <select id="calc-gender" class="form-control" style="background: var(--bg-primary); border-radius: 12px; height: 50px; padding: 0 1rem; border: 1.5px solid var(--card-border); color: var(--text-main); font-weight: 600; cursor: pointer;">
+                <option value="boy">Хүү 👦</option>
+                <option value="girl">Охин 👧</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary" style="padding: 0.8rem 2rem; font-size: 0.95rem; font-weight: 700; border-radius: 14px;">
+              Үр дүн тооцоолох <i class="fas fa-calculator" style="margin-left: 0.5rem;"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Үр дүн харуулах хэсэг (нуугдмал) -->
+        <div id="growth-result-container" style="display: none; margin-top: 2rem; background: var(--bg-primary); border-radius: 16px; padding: 1.5rem; border: 1.5px dashed var(--card-border); animation: fade-in 0.4s ease-out forwards;">
+          <!-- Тооцоолсон үр дүнгүүд JS-ээр орно -->
+        </div>
+      </div>
+    </section>
+
+    <!-- B. DIAGNOSIS (TEST) VIEW -->
+    <section class="app-view" id="diagnosis-view">
+      
+      <!-- Идэвхтэй тест бөглөх хэсэг -->
+      <div class="glass-card test-layout" id="test-active-container">
+        <h2 class="view-title">Зан Төлөв & Хөгжлийн Оношилгоо</h2>
+        <p class="view-subtitle"><strong class="child-name-placeholder">Хүүхэд</strong>-ийн одоогийн байдалд тохируулан үнэн зөв бөглөнө үү.</p>
+        
+        <!-- Ахицын хувь харуулах хэсэг -->
+        <div class="test-progress-container">
+          <div class="progress-bar-wrapper">
+            <div class="progress-bar" id="test-progress-bar"></div>
+          </div>
+          <div class="progress-text">
+            <span id="test-progress-text">Асуулт 1 / 10</span>
+            <span>Ахиц</span>
+          </div>
+        </div>
+        
+        <!-- Асуултын карт -->
+        <div class="question-card">
+          <span class="question-domain" id="q-domain-badge">Хэл яриа</span>
+          <h3 class="question-text" id="q-text">Асуултын текст энд харагдана.</h3>
+          
+          <div class="options-list" id="question-options-list">
+            <!-- Сонголтууд автоматаар javascript-ээр зурна -->
+          </div>
+        </div>
+        
+        <!-- Навигацийн товчлуурууд -->
+        <div class="test-navigation-buttons">
+          <button class="btn btn-secondary" id="test-prev-btn">
+            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Өмнөх
+          </button>
+          <button class="btn btn-primary" id="test-next-btn">
+            Дараах <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Үр дүн харуулах хэсэг -->
+      <div class="glass-card" id="test-results-container" style="display: none;">
+        <h2 class="view-title">Оношилгооны Үр Дүн</h2>
+        <p class="view-subtitle"><strong class="child-name-placeholder">Хүүхэд</strong>-ийн хөгжлийн одоогийн түвшний ерөнхий зураглал.</p>
+        
+        <div class="results-grid">
+          
+          <!-- Зүүн тал: SVG Радар диаграмм -->
+          <div class="chart-container">
+            <h3 style="font-family: var(--font-title); font-weight: 700; margin-bottom: 1.5rem;">Хөгжлийн Зураглал (Радар)</h3>
+            <svg id="results-radar-chart" width="300" height="300" viewBox="0 0 300 300">
+              <!-- Радар график JS-ээр зурна -->
+            </svg>
+            <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 1.5rem; max-width: 250px; font-weight: 600;">
+              * 80%-иас дээш бол насны онцлогт хэвийн, 50%-иас доош бол дэмжлэг шаардлагатай.
+            </p>
+          </div>
+          
+          <!-- Баруун тал: Хөгжлийн чиглэл бүрийн оноо -->
+          <div class="results-details">
+            <h3>Хөгжлийн чиглэлүүд</h3>
+            <div id="results-domain-cards">
+              <!-- Онооны картууд JS-ээр зурна -->
+            </div>
+          </div>
+          
+          <!-- Мэргэжилтний зөвлөмжүүд -->
+          <div class="recommendations-card">
+            <div style="border-top: 1px solid var(--card-border); padding-top: 2rem;">
+              <h3 style="font-family: var(--font-title); font-weight: 800; font-size: 1.5rem;">💡 Мэргэжилтний Зөвлөмж</h3>
+              <div class="recommendations-list" id="results-advice-list">
+                <!-- Зөвлөмжүүд JS-ээр зурна -->
+              </div>
+            </div>
+            
+            <div style="margin-top: 2.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+              <button class="btn btn-secondary" id="retake-test-btn" style="padding: 0.8rem 1.5rem;">
+                <i class="fas fa-redo"></i> Тестийг дахин өгөх
+              </button>
+              <button class="btn btn-secondary" onclick="window.print()" style="display: inline-flex; align-items: center; gap: 0.5rem; border: 1.5px solid var(--accent-tertiary); color: var(--accent-tertiary); padding: 0.8rem 1.5rem; font-weight: 700;">
+                <i class="fas fa-print"></i> Зөвлөмжийг Хэвлэх (PDF)
+              </button>
+              <button class="btn btn-primary" onclick="switchTab('dashboard')" style="padding: 0.8rem 1.5rem;">
+                Өдрийн даалгавар эхлэх <i class="fas fa-chevron-right" style="margin-left: 0.5rem;"></i>
+              </button>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- C. DASHBOARD (DAILY TASKS & GAMIFICATION) -->
+    <section class="app-view" id="dashboard-view">
+      <div class="dashboard-grid">
+        
+        <!-- Зүүн тал: Өдрийн даалгаврууд -->
+        <div>
+          <div class="glass-card dashboard-summary-card">
+            <h2>Өдрийн Хөгжүүлэх Тоглоом</h2>
+            <p>
+              Өдөр бүр хүүхэдтэйгээ хамт 5-15 минут эдгээр даалгаврыг гүйцэтгэснээр хүүхдийн зан төлөв, хэл яриа маш сайн сайжирна.
+            </p>
+            <div class="dashboard-progress-circle-area" style="justify-content: space-between; width: 100%;">
+              <div class="dashboard-progress-stats">
+                <h3 id="dashboard-progress-percentage">0%</h3>
+                <p>Биелүүлсэн ахиц (<span id="dashboard-progress-ratio">0/3</span>)</p>
+              </div>
+              <div style="font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255,255,255,0.2); padding: 0.4rem 0.9rem; border-radius: 20px;" id="dashboard-streak">
+                <i class="fas fa-fire" style="color: var(--accent-yellow); animation: float 2s infinite;"></i> 
+                <span>Дараалсан: <strong id="streak-days">1</strong> өдөр</span>
+              </div>
+            </div>
+          </div>
+          
+          <h3 class="tasks-section-title">
+            Өнөөдрийн Даалгаврууд (<span class="child-name-placeholder">Хүүхэд</span>, <span class="child-age-placeholder">4-5</span> нас)
+          </h3>
+          
+          <div class="tasks-list" id="daily-tasks-list">
+            <!-- Даалгаврууд JS-ээр зурна -->
+          </div>
+        </div>
+        
+        <!-- Баруун тал: Ололт амжилтууд (Gamification Badges) -->
+        <div class="glass-card">
+          <h3 style="font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; margin-bottom: 1.5rem;">
+            🏆 Ололт Амжилтууд
+          </h3>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.5rem; font-weight: 500;">
+            Оношилгоо хийж, даалгавруудыг биелүүлснээр эцэг эхийн тусгай бажуудыг нээж аваарай!
+          </p>
+          
+          <div class="badges-container">
+            
+            <!-- Badge 1: Оношилгоо хийсэн -->
+            <div class="badge-item" id="badge-diagnosed">
+              <div class="badge-icon">🩺</div>
+              <h5>Оношлогч</h5>
+              <p>Оношилгоог хийж дуусгасан</p>
+            </div>
+            
+            <!-- Badge 2: Анхны даалгавар -->
+            <div class="badge-item" id="badge-first-task">
+              <div class="badge-icon">🌟</div>
+              <h5>Эхний Алхам</h5>
+              <p>Анхны даалгавраа биелүүлсэн</p>
+            </div>
+            
+            <!-- Badge 3: Бүх даалгавар -->
+            <div class="badge-item" id="badge-perfect-day">
+              <div class="badge-icon">👑</div>
+              <h5>Төгс Өдөр</h5>
+              <p>Бүх даалгаврыг биелүүлсэн</p>
+            </div>
+            
+            <!-- Badge 4: Сонсогч -->
+            <div class="badge-item" id="badge-active-parent">
+              <div class="badge-icon">🎧</div>
+              <h5>Сонсогч Ээж/Аав</h5>
+              <p>Дуут уншигчийг ашиглаж үзсэн</p>
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- D. AI CONSULTANT CHAT VIEW -->
+    <section class="app-view" id="ai-advisor-view">
+      <div class="glass-card" style="padding: 1.5rem;">
+        <h2 class="view-title">Хиймэл Оюуны Сэтгэл Зүйн Зөвлөх</h2>
+        <p class="view-subtitle">Хүүхдийнхээ зан төлөв, уур уцаар, сэтгэл зүйн асуудлыг AI зөвлөхөөс шууд асуугаарай.</p>
+        
+        <div class="chat-container-layout">
+          
+          <!-- Зүүн тал: Түгээмэл сэдвүүд -->
+          <div class="chat-sidebar">
+            <h3>Түгээмэл Сэдвүүд</h3>
+            <div class="chip-list">
+              <button class="topic-chip" data-topic="sharing">
+                🤝 Тоглоомоо харамлах
+              </button>
+              <button class="topic-chip" data-topic="screentime">
+                📱 Утас, зурагтанд донтох
+              </button>
+              <button class="topic-chip" data-topic="tantrums">
+                😠 Уурлаж зөрүүдлэх
+              </button>
+              <button class="topic-chip" data-topic="speech">
+                💬 Ярих дургүй байх
+              </button>
+              <button class="topic-chip" data-topic="hyperactivity">
+                ⚡ Анхаарал сарних / Хэт хөдөлгөөн
+              </button>
+            </div>
+          </div>
+          
+          <!-- Баруун тал: Чатлах цонх -->
+          <div class="chat-main">
+            
+            <!-- Чатын толгой -->
+            <div class="chat-header">
+              <div class="chat-bot-avatar">🤖</div>
+              <div class="chat-bot-info">
+                <h4>Солонго AI Зөвлөх</h4>
+                <p>Холбогдсон • Сэтгэл зүйн туслах</p>
+              </div>
+            </div>
+            
+            <!-- Мессежүүд хэвлэгдэх талбар -->
+            <div class="chat-messages-area" id="chat-messages">
+              <!-- Мессежүүд JS-ээр орно -->
+            </div>
+            
+            <!-- Бичиж байгааг заагч -->
+            <div class="typing-indicator" id="chat-typing-indicator">
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+            </div>
+            
+            <!-- Оруулах талбар -->
+            <div class="chat-input-area">
+              <div class="chat-input-wrapper">
+                <input type="text" id="chat-message-input" class="chat-input" placeholder="Хүүхдэд тань ямар асуудал тулгарч байна вэ? Дуу хоолой эсвэл бичвэрээр асууна уу...">
+                <button class="chat-mic-btn" id="chat-voice-btn" title="Дуугаар асуух (Speech-to-Text)">
+                  <i class="fas fa-microphone"></i>
+                </button>
+              </div>
+              <button class="btn btn-primary" id="chat-send-btn" style="padding: 0.9rem 1.5rem; border-radius: 14px;">
+                Илгээх <i class="fas fa-paper-plane" style="margin-left: 0.3rem;"></i>
+              </button>
+            </div>
+            
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- E. VIDEO & RESOURCES LIBRARY -->
+    <section class="app-view" id="resources-view">
+      <div class="glass-card">
+        <h2 class="view-title">Видео & Зөвлөмжийн Сан</h2>
+        <p class="view-subtitle">Хүүхдийн сэтгэл зүй болон хүмүүжлийн талаарх Юүтүб дэх шилдэг видео, нийтлэлүүд.</p>
+        
+        <div class="resources-tabs">
+          <button class="res-tab-btn active">Насны онцлогт тохирсон видеонууд</button>
+        </div>
+        
+        <div class="resources-grid" id="resources-videos-grid">
+          <!-- Видео картууд JS-ээр олно -->
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <!-- YouTube Video Modal Overlay -->
+  <div class="video-modal" id="video-modal-overlay">
+    <div class="video-modal-content">
+      <button class="video-modal-close" id="video-modal-close-btn" title="Хаах">
+        <i class="fas fa-times"></i>
+      </button>
+      <div id="video-modal-iframe-container" style="width: 100%; height: 100%;">
+        <!-- iframe JS-ээр орно -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. OpenAI API Key Settings Modal Overlay -->
+  <div class="video-modal" id="settings-modal-overlay">
+    <div class="video-modal-content" style="max-width: 450px; aspect-ratio: auto; background: var(--bg-secondary); padding: 2rem; color: var(--text-main);">
+      <button class="video-modal-close" id="settings-modal-close-btn" title="Хаах" style="top: 15px; right: 15px; color: var(--text-main); line-height: 1;">
+        <i class="fas fa-times"></i>
+      </button>
+      <h3 style="font-family: var(--font-title); font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; color: var(--accent-primary);">
+        <i class="fas fa-robot"></i> Ухаалаг AI Тохиргоо
+      </h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.5;">
+        Энд өөрийн <strong>OpenAI API Key</strong>-ийг тохируулснаар ChatGPT-тэй <strong>бодитоор</strong> холбогдон, хүүхдийнхээ зан төлөвийн талаарх ямар ч асуултанд хамгийн ухаалаг, монгол хэл дээрх зөвлөгөөг шууд авах боломжтой болно!
+      </p>
+      
+      <div class="form-group" style="margin-bottom: 1.5rem;">
+        <label for="openai-api-key" style="font-size: 0.9rem;">OpenAI API Key (sk-...)</label>
+        <input type="password" id="openai-api-key" class="form-control" placeholder="sk-proj-..." style="font-family: monospace;">
+        <small style="color: var(--text-muted); font-size: 0.75rem; display: block; margin-top: 0.4rem;">
+          * Таны түлхүүр зөвхөн веб хөтөч (local browser)-т аюулгүй хадгалагдах бөгөөд ямар нэг сервер рүү дамжихгүй.
+        </small>
+      </div>
+      
+      <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+        <button class="btn btn-secondary" id="settings-clear-btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Цэвэрлэх</button>
+        <button class="btn btn-primary" id="settings-save-btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Хадгалах</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="mockData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
